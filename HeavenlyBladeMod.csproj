@@ -6,7 +6,14 @@
     <AssemblyName>HeavenlyBladeMod</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="tModLoader.CodeAssist" Version="0.1.*" />
+    <Reference Include="tModLoader">
+      <HintPath>libs/tModLoader.dll</HintPath>
+    </Reference>
+    <Reference Include="FNA">
+      <HintPath>libs/FNA.dll</HintPath>
+    </Reference>
+    <Reference Include="ReLogic">
+      <HintPath>libs/ReLogic.dll</HintPath>
+    </Reference>
   </ItemGroup>
 </Project>
-
