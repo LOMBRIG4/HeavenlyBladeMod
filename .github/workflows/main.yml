@@ -38,10 +38,10 @@ jobs:
       - name: Package BLL
         run: |
           mkdir -p final_pkg
+          MOD_ROOT=$(dirname $(find mod_build -name "manifest.json" | head -n 1))
+          cp -r "$MOD_ROOT"/* final_pkg/
           cp mod_build/out/HeavenlyBladeMod.dll final_pkg/
-          cp mod_build/manifest.json final_pkg/
-          cp mod_build/icon.png final_pkg/ || true
-          cp -r mod_build/content final_pkg/ || true
+          rm -f final_pkg/*.cs final_pkg/*.csproj
           cd final_pkg
           zip -r ../HeavenlyBlade.bll .
 
