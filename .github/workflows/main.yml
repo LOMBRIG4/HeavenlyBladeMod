@@ -18,10 +18,12 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Download tModLoader Reference DLLs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p mod_build/libs
-          curl -L -o tml.zip https://github.com
-          unzip -j tml.zip "tModLoader.dll" "Libraries/FNA/*/FNA.dll" "Libraries/ReLogic/*/ReLogic.dll" -d mod_build/libs/
+          gh release download --repo tModLoader/tModLoader --pattern "tModLoader.zip"
+          unzip -j tModLoader.zip "tModLoader.dll" "Libraries/FNA/*/FNA.dll" "Libraries/ReLogic/*/ReLogic.dll" -d mod_build/libs/
 
       - name: Unpack Source
         run: |
