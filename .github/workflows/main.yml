@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p mod_build/libs
           curl -L -o tml.zip https://github.com
-          unzip -j tml.zip "tModLoader.dll" "FNA.dll" "ReLogic.dll" -d mod_build/libs/
+          unzip -j tml.zip "tModLoader.dll" "Libraries/FNA/*/FNA.dll" "Libraries/ReLogic/*/ReLogic.dll" -d mod_build/libs/
 
       - name: Unpack Source
         run: |
