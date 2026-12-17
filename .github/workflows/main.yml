@@ -1,0 +1,44 @@
+name: Build BLL Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Unpack Source
+        run: |
+          unzip -o HeavenlyBlade_CS.zip -d mod_build
+          cp HeavenlyBladeMod.csproj mod_build/
+
+      - name: Compile C# to DLL
+        run: |
+          cd mod_build
+          dotnet build -c Release -o out
+
+      - name: Package BLL
+        run: |
+          mkdir -p final_pkg
+          cp mod_build/out/HeavenlyBladeMod.dll final_pkg/
+          cp mod_build/manifest.json final_pkg/
+          cp mod_build/icon.png final_pkg/ || true
+          cp -r mod_build/content final_pkg/ || true
+          cd final_pkg
+          zip -r ../HeavenlyBlade.bll .
+
+      - name: Upload BLL Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeavenlyBlade-bll
+          path: HeavenlyBlade.bll
