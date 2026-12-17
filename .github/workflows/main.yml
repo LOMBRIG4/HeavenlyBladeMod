@@ -17,6 +17,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Download tModLoader Reference DLLs
+        run: |
+          mkdir -p mod_build/libs
+          curl -L -o tml.zip https://github.com
+          unzip -j tml.zip "tModLoader.dll" "FNA.dll" "ReLogic.dll" -d mod_build/libs/
+
       - name: Unpack Source
         run: |
           unzip -o HeavenlyBlade_CS.zip -d mod_build
